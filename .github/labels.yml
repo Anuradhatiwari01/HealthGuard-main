@@ -1,0 +1,74 @@
+# GitHub labels for HealthGuard AI (Winter of Code Social)
+# Sync manually using the `gh label create` commands in the maintainer guide or PR summary.
+
+- name: "beginner"
+  color: "0E8A16"
+  description: "WOCS Beginner (2 pts): docs, typos, simple copy or KB updates"
+
+- name: "intermediate"
+  color: "FBCA04"
+  description: "WOCS Intermediate (5 pts): bug fixes, tests, small features"
+
+- name: "advanced"
+  color: "D93F0B"
+  description: "WOCS Advanced (11 pts): major features, refactors, architecture"
+
+- name: "good first issue"
+  color: "7057FF"
+  description: "Good starter issue with clear scope and acceptance criteria"
+
+- name: "help wanted"
+  color: "008672"
+  description: "Extra attention needed; open to contributors"
+
+- name: "bug"
+  color: "D73A4A"
+  description: "Something isn't working as expected"
+
+- name: "enhancement"
+  color: "A2EEEF"
+  description: "New feature or improvement request"
+
+- name: "documentation"
+  color: "0075CA"
+  description: "Improvements or additions to documentation"
+
+- name: "ui/ux"
+  color: "F9D0C4"
+  description: "Visual design, layout, responsiveness, or user experience"
+
+- name: "accessibility"
+  color: "5319E7"
+  description: "Keyboard navigation, screen reader, ARIA, or contrast improvements"
+
+- name: "security"
+  color: "B60205"
+  description: "Authentication, secrets, RLS, or vulnerability hardening"
+
+- name: "chatbot"
+  color: "C5DEF5"
+  description: "AI educational chatbot and safety guardrails"
+
+- name: "database"
+  color: "1D76DB"
+  description: "Supabase schema, migrations, queries, or RLS policies"
+
+- name: "auth"
+  color: "BFD4F2"
+  description: "Clerk authentication, session handling, or middleware"
+
+- name: "needs-triage"
+  color: "EDEDED"
+  description: "Needs maintainer review and difficulty labeling"
+
+- name: "assigned"
+  color: "006B75"
+  description: "Currently assigned to a contributor"
+
+- name: "blocked"
+  color: "E11D21"
+  description: "Waiting on another issue, decision, or external dependency"
+
+- name: "wocs"
+  color: "4F46E5"
+  description: "Open for Winter of Code Social (WOCS) contributors"

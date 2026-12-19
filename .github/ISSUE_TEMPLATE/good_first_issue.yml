@@ -1,0 +1,48 @@
+name: Good First Issue (Maintainer)
+description: Scoped starter issue template for maintainers preparing WOCS tasks
+title: "[Good First Issue]: "
+labels: ["good first issue", "beginner", "wocs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Maintainer template for well-scoped, beginner-friendly issues. Verify the label matches real scope before publishing.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why does this task matter and what is currently happening?
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files to touch
+      description: List the exact file paths the contributor should inspect or edit.
+      placeholder: |
+        - `path/to/file.tsx`
+        - `path/to/doc.md`
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Concrete checklist that defines "done".
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How to test
+      description: Exact steps or commands (`npm run build`, manual UI route check, etc.).
+    validations:
+      required: true
+  - type: textarea
+    id: hints
+    attributes:
+      label: Hints & resources
+      description: Helpful pointers, docs links, or pitfalls to watch out for.

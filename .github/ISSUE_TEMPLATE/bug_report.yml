@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a reproducible bug in HealthGuard AI
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! **Do not include real personal/patient health data, API keys, or security vulnerabilities** (report security issues privately via `SECURITY.md`).
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: A clear and concise summary of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps (and route, e.g. `/education`, `/medications`) to reproduce the issue.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error in console / UI
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+      description: What did you expect to happen, and what actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, Node.js version, and commit/branch if known.
+      placeholder: |
+        - OS: macOS / Windows / Linux
+        - Browser: Chrome / Firefox / Safari
+        - Node.js: v22.x
+        - Running locally / deployed on Vercel
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Console logs
+      description: Attach screenshots or paste sanitized console output (remove any tokens or personal info).

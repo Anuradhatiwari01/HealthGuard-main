@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run Next.js build
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_placeholder_for_ci_build_only
+          CLERK_SECRET_KEY: sk_test_placeholder_for_ci_build_only
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder_anon_key_for_ci
+          GEMINI_API_KEY: placeholder_gemini_key_for_ci
+          OPENAI_API_KEY: placeholder_openai_key_for_ci
+        run: npm run build
+
+      # Note: ESLint is not currently installed in devDependencies and
+      # next.config.mjs sets ignoreBuildErrors/ignoreDuringBuilds to true.
+      # Once ESLint and TypeScript errors are cleaned up, add `npm run lint`
+      # and `npx tsc --noEmit` as required steps here.
+      - name: Type check (informational)
+        continue-on-error: true
+        run: npx tsc --noEmit

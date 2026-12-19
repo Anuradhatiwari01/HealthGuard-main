@@ -1,0 +1,44 @@
+name: Feature Request
+description: Suggest a new feature or improvement for HealthGuard AI
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea! Remember not to include real patient data or ask for unverified medical/diagnostic claims.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem or gap does this solve for users or contributors?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the feature or improvement you'd like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Are there simpler alternatives or workarounds you considered?
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Suggested difficulty (for maintainer triage)
+      description: Maintainers confirm the final WOCS label based on actual scope.
+      options:
+        - Beginner (2 pts — docs, typos, small copy/KB updates)
+        - Intermediate (5 pts — bug fixes, tests, small features)
+        - Advanced (11 pts — major features, refactors, architecture)
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: References, mockups, or reputable sources (e.g., WHO, ACOG, NHS) if related to pregnancy education or safety.

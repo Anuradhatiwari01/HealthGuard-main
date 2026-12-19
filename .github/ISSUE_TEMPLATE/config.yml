@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: WOCS Discord Community
+    url: https://discord.gg/MSTNyRSPYW
+    about: Ask general questions, introduce yourself, and connect with other Winter of Code Social contributors.
+  - name: Security Policy (Private Vulnerability Reports)
+    url: https://github.com/chetanr-25/HealthGuard-main/blob/main/SECURITY.md
+    about: Please report security vulnerabilities privately — never open a public issue.
+  - name: Winter of Code Social Portal
+    url: https://woc.codesocial.tech
+    about: Program schedule, rules, leaderboard, and Code of Conduct.
