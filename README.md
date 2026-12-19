@@ -332,7 +332,7 @@ There is currently **no automated test runner** (e.g., Vitest/Jest/Playwright) c
 
 This project is deployed on Vercel and synced with v0.app:
 
-- **Vercel Project / Deployment**: [https://vercel.com/uuuuuuuuuuserr2-3421s-projects/v0-health-guardv1main](https://vercel.com/uuuuuuuuuuserr2-3421s-projects/v0-health-guardv1main)
+- **Vercel Project / Deployment**: [https://health-guard-main1.vercel.app/landing](https://health-guard-main1.vercel.app/landing)
 - **Build with v0.app**: [https://v0.app/chat/projects/JWRDcENgg96](https://v0.app/chat/projects/JWRDcENgg96)
 
 ### Sync Workflow
