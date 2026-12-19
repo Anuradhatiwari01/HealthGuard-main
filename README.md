@@ -362,7 +362,7 @@ Note: `next.config.mjs` sets `eslint.ignoreDuringBuilds: true`, `typescript.igno
 > [!CAUTION]
 > **HealthGuard AI is for educational and informational purposes only.** Neither the application, its AI risk predictor, its smart medication suggestions, nor its educational chatbot provides medical diagnoses, prescriptions, or professional medical advice, and none of them replace consultation with a qualified healthcare provider.
 >
-> **In a medical emergency** (such as severe bleeding, severe abdominal pain, difficulty breathing, chest pain, vision changes, sudden swelling, water breaking, or decreased fetal movement), **call your local emergency services (e.g., 911) or go to the nearest emergency room immediately.**
+> **In a medical emergency** (such as severe bleeding, severe abdominal pain, difficulty breathing, chest pain, vision changes, sudden swelling, water breaking, or decreased fetal movement), **call your local emergency services (e.g., 112) or go to the nearest emergency room immediately.**
 
 ## Roadmap
 
