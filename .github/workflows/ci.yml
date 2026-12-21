@@ -29,7 +29,10 @@ jobs:
 
       - name: Run Next.js build
         env:
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_placeholder_for_ci_build_only
+          # Syntactically valid dummy key: base64("placeholder.clerk.accounts.dev$")
+          # Clerk validates publishable key format during Next.js prerendering.
+          # This is NOT a real key and requires no repo secrets (safe for fork PRs).
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_cGxhY2Vob2xkZXIuY2xlcmsuYWNjb3VudHMuZGV2JA==
           CLERK_SECRET_KEY: sk_test_placeholder_for_ci_build_only
           NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder_anon_key_for_ci
