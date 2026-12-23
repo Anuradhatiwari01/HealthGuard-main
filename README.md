@@ -245,7 +245,7 @@ Note that `useRealtimeVitalSigns` also subscribes to `vital_signs`, though it fi
 | `DEMO_SEED_KEY` | Optional | Bearer token required by `POST /api/seed-demo-data` when `NODE_ENV !== 'development'`. |
 
 > [!WARNING]
-> Do **not** store secret API keys in `NEXT_PUBLIC_*` variables. `app/api/test-ai/route.ts` currently logs the existence and length of `process.env.NEXT_PUBLIC_OPENAI_API_KEY` as a debug check, even though `pregnancyChatAgent` reads `GEMINI_API_KEY`.
+> Do **not** store secret API keys in `NEXT_PUBLIC_*` variables. The chatbot test route uses the server-side `GEMINI_API_KEY`; `OPENAI_API_KEY` is only used by `POST /api/test-simple`.
 
 ## Database Setup
 

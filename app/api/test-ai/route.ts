@@ -9,10 +9,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 })
     }
 
-    // Debug environment variable
-    console.log('OpenAI API Key exists:', !!process.env.NEXT_PUBLIC_OPENAI_API_KEY)
-    console.log('OpenAI API Key length:', process.env.NEXT_PUBLIC_OPENAI_API_KEY?.length || 0)
-
     const context = {
       pregnancyWeek: 24,
       language: 'English',

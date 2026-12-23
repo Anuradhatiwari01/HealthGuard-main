@@ -11,10 +11,11 @@ This document outlines the complete Supabase backend integration for the HealthG
 4. Run the SQL script to create all tables, indexes, and policies
  
 ### 2. Environment Variables
-The following environment variables are already configured in `.env.local`:
+Create a local `.env.local` file from `.env.example` and supply credentials from your own Supabase project. Never copy credentials from documentation or commit `.env.local`.
+
 ```env
-NEXT_PUBLIC_SUPABASE_URL=https://ugtvztyskgvbimrovpmn.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
 
 ## 📊 Database Schema
