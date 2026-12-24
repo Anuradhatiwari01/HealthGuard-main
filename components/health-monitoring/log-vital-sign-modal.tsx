@@ -65,7 +65,8 @@ export function LogVitalSignModal({ isOpen, onClose }: { isOpen: boolean; onClos
       setSaved({ reading: `${isBloodPressure ? `${value}/${diastolic}` : value} ${unit}`, status })
     } catch (error) {
       console.error('Error adding vital sign:', error)
-      setError('Could not save this reading. Please try again.')
+      // A failed save must not hide a dangerous reading.
+      setError(`Could not save. Please try again.${status === 'normal' ? '' : ` ${statusMessages[status]}`}`)
     } finally {
       setLoading(false)
     }
