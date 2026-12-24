@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateReading } from './vitalSigns'
+import { getVitalStatus, validateReading } from './vitalSigns'
 
 describe('validateReading', () => {
   it.each([
@@ -49,5 +49,52 @@ describe('validateReading', () => {
 
   it('rejects a temperature typed in °F', () => {
     expect(validateReading('temperature', 98.6)).not.toBeNull()
+  })
+})
+
+describe('getVitalStatus', () => {
+  it.each([
+    [170, 115, 'critical'],
+    // Either number alone is enough to raise the status.
+    [160, 80, 'critical'],
+    [159, 80, 'high'],
+    [120, 110, 'critical'],
+    [120, 109, 'high'],
+    [140, 80, 'high'],
+    [139, 80, 'normal'],
+    [120, 90, 'high'],
+    [120, 89, 'normal'],
+    [90, 60, 'normal'],
+    [89, 60, 'low'],
+    [90, 59, 'low'],
+    // A high number wins over a low one.
+    [165, 55, 'critical'],
+    [145, 55, 'high'],
+  ] as const)('blood pressure %s/%s is %s', (systolic, diastolic, status) => {
+    expect(getVitalStatus('blood_pressure', systolic, diastolic)).toBe(status)
+  })
+
+  it.each([
+    ['heart_rate', 49, 'low'],
+    ['heart_rate', 50, 'normal'],
+    ['heart_rate', 99, 'normal'],
+    ['heart_rate', 100, 'high'],
+    ['heart_rate', 130, 'high'],
+    ['heart_rate', 131, 'critical'],
+    ['temperature', 34.9, 'critical'],
+    ['temperature', 35, 'low'],
+    ['temperature', 35.9, 'low'],
+    ['temperature', 36, 'normal'],
+    ['temperature', 37.9, 'normal'],
+    ['temperature', 38, 'high'],
+    ['oxygen_saturation', 94, 'critical'],
+    ['oxygen_saturation', 95, 'normal'],
+    ['blood_sugar', 72, 'low'],
+    ['blood_sugar', 73, 'normal'],
+    ['blood_sugar', 139, 'normal'],
+    ['blood_sugar', 140, 'high'],
+    ['weight', 68.5, 'normal'],
+  ] as const)('%s %s is %s', (type, value, status) => {
+    expect(getVitalStatus(type, value)).toBe(status)
   })
 })
