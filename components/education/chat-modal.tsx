@@ -21,10 +21,10 @@ import {
   Heart,
   Trash2
 } from 'lucide-react'
-import { detectEmergency } from '@/lib/chatAgent'
+import { detectEmergency, type EmergencyType } from '@/lib/emergencyDetection'
+import { EMERGENCY_NUMBER, MENTAL_HEALTH_HELPLINE } from '@/lib/emergencyNumbers'
 import { useChat } from '@/lib/hooks/useChat'
 import { submitChatFeedback, getChatFeedback } from '@/lib/feedback'
-import { useUserProfile } from '@/lib/hooks/useUserProfile'
 
 interface ChatModalProps {
   open: boolean
@@ -33,17 +33,17 @@ interface ChatModalProps {
 
 export function ChatModal({ open, onClose }: ChatModalProps) {
   const {
+    profile,
     messages,
     isLoading,
     suggestedQuestions,
-    isEmergency,
     sendMessage,
     clearChat,
     initializeChat
   } = useChat()
   
   const [inputValue, setInputValue] = useState('')
-  const [showEmergencyAlert, setShowEmergencyAlert] = useState(false)
+  const [emergency, setEmergency] = useState<EmergencyType | null>(null)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -53,13 +53,6 @@ export function ChatModal({ open, onClose }: ChatModalProps) {
       initializeChat()
     }
   }, [open, messages.length, initializeChat])
-
-  // Show emergency alert when emergency is detected
-  useEffect(() => {
-    if (isEmergency) {
-      setShowEmergencyAlert(true)
-    }
-  }, [isEmergency])
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -82,8 +75,9 @@ export function ChatModal({ open, onClose }: ChatModalProps) {
     setInputValue('')
 
     // Check for emergency
-    if (detectEmergency(message)) {
-      setShowEmergencyAlert(true)
+    const detected = detectEmergency(message, profile?.pregnancyWeek ?? undefined)
+    if (detected) {
+      setEmergency(detected)
     }
 
     // Send message using the chat hook
@@ -153,11 +147,19 @@ export function ChatModal({ open, onClose }: ChatModalProps) {
         </DialogHeader>
 
         {/* Emergency Alert */}
-        {showEmergencyAlert && (
+        {emergency && (
           <Alert className="m-6 mb-0 border-red-200 bg-red-50">
             <AlertTriangle className="h-4 w-4 text-red-600" />
             <AlertDescription className="text-red-800">
-              <strong>Emergency Detected:</strong> Please call 911 or go to the emergency room immediately.
+              {emergency === 'self-harm' ? (
+                <>
+                  <strong>You are not alone:</strong> Call {EMERGENCY_NUMBER} if you are in immediate danger, or {MENTAL_HEALTH_HELPLINE.name} on {MENTAL_HEALTH_HELPLINE.number} for support.
+                </>
+              ) : (
+                <>
+                  <strong>Emergency Detected:</strong> Please call {EMERGENCY_NUMBER} or go to the emergency room immediately.
+                </>
+              )}
               <Button 
                 variant="outline" 
                 size="sm" 
@@ -310,7 +312,7 @@ export function ChatModal({ open, onClose }: ChatModalProps) {
           
           <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
             <span>Press Enter to send</span>
-            <span>AI responses are for educational purposes only</span>
+            <span>For education only. This chat can miss emergencies. If you are worried, call {EMERGENCY_NUMBER}.</span>
           </div>
         </div>
       </DialogContent>

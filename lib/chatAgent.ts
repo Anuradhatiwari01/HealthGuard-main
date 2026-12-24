@@ -28,21 +28,6 @@ const PREGNANCY_KNOWLEDGE_BASE = {
   "general_advice": "Always consult your healthcare provider for personalized medical advice. This AI provides general information and should not replace professional medical consultation."
 }
 
-// Emergency keywords for safety detection
-const EMERGENCY_KEYWORDS = [
-  "severe bleeding", "heavy bleeding", "gushing blood", "sudden gush of blood",
-  "severe pain", "excruciating pain", "unbearable pain", "sharp pain", "intense pain",
-  "can't feel baby", "baby not moving", "no fetal movement", "decreased fetal movement",
-  "water broke", "waters broke", "gush of fluid", "fluid leaking",
-  "fever", "high fever", "chills",
-  "vision changes", "blurred vision", "seeing spots", "double vision",
-  "headache", "severe headache", "pounding headache",
-  "swelling", "sudden swelling", "swelling in face", "swelling in hands",
-  "chest pain", "shortness of breath", "difficulty breathing",
-  "dizzy", "faint", "passing out",
-  "emergency", "urgent", "help me", "call an ambulance", "911"
-]
-
 // Doctor consultation keywords
 const DOCTOR_KEYWORDS = [
   "doctor", "physician", "obstetrician", "ob-gyn", "midwife",
@@ -73,12 +58,6 @@ class PregnancyChatAgent {
     this.genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '')
     this.model = this.genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
     this.knowledgeBase = PREGNANCY_KNOWLEDGE_BASE
-  }
-
-  // Check if message contains emergency keywords
-  private checkForEmergency(message: string): boolean {
-    const lowerMessage = message.toLowerCase()
-    return EMERGENCY_KEYWORDS.some(keyword => lowerMessage.includes(keyword))
   }
 
   // Check if message requires doctor consultation
@@ -178,9 +157,9 @@ Always include appropriate medical disclaimers.`
     requiresDoctor: boolean
     suggestedQuestions: string[]
   }> {
+    const safetyCheck = checkSafety(message, context.pregnancyWeek)
+
     try {
-      // Check for emergency
-      const isEmergency = this.checkForEmergency(message)
       const requiresDoctor = this.checkRequiresDoctor(message)
 
       // Retrieve relevant knowledge
@@ -213,7 +192,6 @@ Please provide a helpful, supportive response. If this requires medical attentio
       const response = result.response.text()
 
       // Validate and enhance response with safety
-      const safetyCheck = checkSafety(message)
       const validation = validateAIResponse(response)
       const enhancedResponse = enhanceResponseWithSafety(response, safetyCheck)
 
@@ -222,12 +200,23 @@ Please provide a helpful, supportive response. If this requires medical attentio
 
       return {
         response: enhancedResponse,
-        isEmergency,
+        isEmergency: safetyCheck.isEmergency,
         requiresDoctor,
         suggestedQuestions
       }
     } catch (error) {
       console.error('Error processing chat message:', error)
+
+      // Emergency guidance must reach the user even when the AI is down.
+      if (safetyCheck.isEmergency) {
+        return {
+          response: enhanceResponseWithSafety('The AI assistant is unavailable right now. Please follow the steps above.', safetyCheck),
+          isEmergency: true,
+          requiresDoctor: true,
+          suggestedQuestions: []
+        }
+      }
+
       throw new Error('Failed to process message. Please try again.')
     }
   }
@@ -235,9 +224,3 @@ Please provide a helpful, supportive response. If this requires medical attentio
 
 // Export singleton instance
 export const pregnancyChatAgent = new PregnancyChatAgent()
-
-// Export utility functions
-export function detectEmergency(message: string): boolean {
-  const lowerMessage = message.toLowerCase()
-  return EMERGENCY_KEYWORDS.some(keyword => lowerMessage.includes(keyword))
-}

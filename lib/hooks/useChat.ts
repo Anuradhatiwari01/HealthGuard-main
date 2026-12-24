@@ -62,7 +62,7 @@ Remember, I'm here for educational purposes only. Always consult your healthcare
 
     try {
       const context: ChatContext = {
-        pregnancyWeek: profile?.pregnancy_week || undefined,
+        pregnancyWeek: profile?.pregnancyWeek || undefined,
         language: 'English',
         conversationHistory: messages
       }
@@ -94,7 +94,7 @@ Remember, I'm here for educational purposes only. Always consult your healthcare
     } finally {
       setIsLoading(false)
     }
-  }, [messages, isLoading, profile?.pregnancy_week])
+  }, [messages, isLoading, profile?.pregnancyWeek])
 
 
   // Clear chat history
@@ -111,6 +111,7 @@ Remember, I'm here for educational purposes only. Always consult your healthcare
   }, [])
 
   return {
+    profile,
     messages,
     isLoading,
     suggestedQuestions,
