@@ -5,6 +5,7 @@ A pregnancy and maternal health companion web application for tracking vitals, m
 > **Winter of Code Social (WOCS):** This project participates in [Winter of Code Social](https://woc.codesocial.tech) (Nov 1, 2026 – Jan 31, 2027). New here? Read [`CONTRIBUTING.md`](CONTRIBUTING.md), browse open issues, and join the [WOCS Discord](https://discord.gg/MSTNyRSPYW).
 
 [![WOCS](https://img.shields.io/badge/Winter_of_Code_Social-2026--2027-4F46E5)](https://woc.codesocial.tech)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-15.2.8-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.9-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.io/)
@@ -406,7 +407,7 @@ Please review the [WOCS Code of Conduct](https://woc.codesocial.tech/code-of-con
 
 ## License
 
-No `LICENSE` file is currently present in this repository. <!-- TODO: choose and add a LICENSE file (e.g., MIT) -->
+This project is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for details.
 
 ## Acknowledgements
 
