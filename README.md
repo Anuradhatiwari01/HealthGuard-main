@@ -255,6 +255,7 @@ Note that `useRealtimeVitalSigns` also subscribes to `vital_signs`, though it fi
 3. If you are upgrading an older database that already has the base tables, run these incremental migrations as needed:
    - [`database/migration_add_user_columns.sql`](database/migration_add_user_columns.sql) — adds `profile_complete`, `onboarding_completed`, and `last_assessment_date` to `users`.
    - [`database/migration_add_smart_suggestions.sql`](database/migration_add_smart_suggestions.sql) — creates `smart_suggestions`, enables RLS on it, adds policies, and creates indexes.
+   - [`database/migration_add_vital_signs_diastolic.sql`](database/migration_add_vital_signs_diastolic.sql) — adds `diastolic` to `vital_signs` (`value` holds the systolic number).
 
 ### Tables Summary
 
