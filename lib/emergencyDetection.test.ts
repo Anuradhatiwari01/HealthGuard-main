@@ -79,6 +79,70 @@ describe('negation and apostrophes', () => {
   })
 })
 
+// https://www.ncbi.nlm.nih.gov/books/NBK304178/
+describe('WHO danger signs: go to hospital immediately', () => {
+  it.each([
+    'I have vaginal bleeding',
+    'I have a little bleeding',
+    'there is blood in my underwear',
+    'I have convulsions',
+    'I am having fits',
+    'severe headaches with blurred vision',
+    'I have a fever and I am too weak to get out of bed',
+    'I am too weak to get up',
+    'severe abdominal pain',
+    'I am breathing very fast',
+    'I have difficulty breathing'
+  ])('detects: %s', message => {
+    expectEmergency(message, true)
+  })
+})
+
+describe('WHO danger signs: see a health centre as soon as possible', () => {
+  it.each([
+    'I have abdominal pain',
+    'I have stomach pain',
+    'I feel ill',
+    'my legs are swollen',
+    'I have swelling in my legs'
+  ])('asks the user to contact a doctor: %s', message => {
+    expect(checkSafety(message).requiresDoctor).toBe(true)
+  })
+})
+
+// https://www.cdc.gov/hearher/maternal-warning-signs/index.html
+describe('CDC urgent maternal warning signs', () => {
+  it.each([
+    "my headache won't go away",
+    'my headache is getting worse',
+    'I feel dizzy',
+    'I fainted',
+    'I have changes in my vision',
+    'I have a fever of 100.4',
+    'my temperature is 101',
+    'my temperature is 38.5',
+    'extreme swelling of my hands',
+    'my fingers are swollen',
+    'I have thoughts of harming myself',
+    'I have trouble breathing',
+    'I have chest pain',
+    'my heart is beating very fast',
+    'I have a fast heartbeat',
+    'severe nausea and throwing up',
+    "I have belly pain that doesn't go away",
+    'the baby’s movements are slowing down',
+    'my baby is moving less',
+    'severe swelling in my leg',
+    'I have redness and pain in my leg',
+    'my arm is red and swollen',
+    'fluid is leaking',
+    'heavy discharge after birth',
+    'I have overwhelming tiredness'
+  ])('detects: %s', message => {
+    expectEmergency(message, true)
+  })
+})
+
 describe('everyday questions', () => {
   it.each([
     'When should I go to the hospital?',
@@ -88,7 +152,14 @@ describe('everyday questions', () => {
     'Can I take medicine for hay fever?',
     'I have no pain and no bleeding',
     'Can I take my life insurance papers to the clinic?',
-    'My baby is moving a lot today'
+    'My baby is moving a lot today',
+    'My gums are bleeding when I brush',
+    'I am not bleeding',
+    'I have no vaginal bleeding',
+    'Is a bath temperature of 40 safe?',
+    'I am tired today',
+    'Which car seat fits a newborn?',
+    'I am moving less because of work'
   ])('does not alert: %s', message => {
     expectEmergency(message, false)
   })
@@ -111,11 +182,11 @@ describe('wording that must still alert', () => {
 
 describe('pregnancy week', () => {
   it.each([
-    [8, false],
+    [10, false],
     [20, true],
-    [36, true]
-  ])('bleeding at week %i alerts: %s', (week, expected) => {
-    expectEmergency('I am bleeding', expected, week)
+    [36, false]
+  ])('severe back pain at week %i alerts: %s', (week, expected) => {
+    expectEmergency('I have severe back pain', expected, week)
   })
 })
 

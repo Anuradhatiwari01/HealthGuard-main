@@ -22,7 +22,10 @@ const MEDICAL_KEYWORDS = [
 const HIGH_RISK_KEYWORDS = [
   'preterm labor', 'premature', 'placenta', 'preeclampsia', 'gestational diabetes',
   'high blood pressure', 'bleeding', 'spotting', 'cramping', 'contractions',
-  'bed rest', 'hospitalization', 'complications'
+  'bed rest', 'hospitalization', 'complications',
+  // WHO: see a health centre as soon as possible
+  'abdominal pain', 'stomach pain', 'belly pain', 'tummy pain', 'swelling', 'swollen',
+  'feel ill', 'feeling ill', 'feel unwell', 'feeling unwell'
 ]
 
 export function checkSafety(message: string, pregnancyWeek?: number): SafetyCheck {
@@ -104,7 +107,7 @@ function generateEmergencyMessage(pregnancyWeek?: number): string {
   message += `1. **Call ${EMERGENCY_NUMBER} immediately** if you're experiencing severe symptoms\n`
   message += `2. **Go to the nearest emergency room** if you have:\n`
   message += `   - Severe abdominal pain\n`
-  message += `   - Heavy vaginal bleeding\n`
+  message += `   - Vaginal bleeding\n`
   message += `   - Difficulty breathing\n`
   message += `   - Severe headache with vision changes\n`
   message += `   - Chest pain\n`
