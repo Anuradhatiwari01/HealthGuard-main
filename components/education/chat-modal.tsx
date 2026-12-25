@@ -21,10 +21,10 @@ import {
   Heart,
   Trash2
 } from 'lucide-react'
-import { detectEmergency, type EmergencyType } from '@/lib/emergencyDetection'
 import { EMERGENCY_NUMBER, MENTAL_HEALTH_HELPLINE } from '@/lib/emergencyNumbers'
 import { useChat } from '@/lib/hooks/useChat'
 import { submitChatFeedback, getChatFeedback } from '@/lib/feedback'
+import { useUserProfile } from '@/lib/hooks/useUserProfile'
 
 interface ChatModalProps {
   open: boolean
@@ -33,17 +33,16 @@ interface ChatModalProps {
 
 export function ChatModal({ open, onClose }: ChatModalProps) {
   const {
-    profile,
     messages,
     isLoading,
     suggestedQuestions,
+    emergency,
     sendMessage,
     clearChat,
     initializeChat
   } = useChat()
   
   const [inputValue, setInputValue] = useState('')
-  const [emergency, setEmergency] = useState<EmergencyType | null>(null)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -73,12 +72,6 @@ export function ChatModal({ open, onClose }: ChatModalProps) {
 
     const message = inputValue.trim()
     setInputValue('')
-
-    // Check for emergency
-    const detected = detectEmergency(message, profile?.pregnancyWeek ?? undefined)
-    if (detected) {
-      setEmergency(detected)
-    }
 
     // Send message using the chat hook
     await sendMessage(message)

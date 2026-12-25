@@ -1,6 +1,6 @@
 // Safety guardrails for AI chatbot responses
 
-import { detectEmergency } from './emergencyDetection'
+import { detectEmergency, type EmergencyType } from './emergencyDetection'
 import { EMERGENCY_NUMBER, MENTAL_HEALTH_HELPLINE } from './emergencyNumbers'
 
 export interface SafetyCheck {
@@ -8,6 +8,7 @@ export interface SafetyCheck {
   requiresDoctor: boolean
   riskLevel: 'low' | 'medium' | 'high' | 'critical'
   suggestedAction: string
+  emergencyType?: EmergencyType
   emergencyMessage?: string
 }
 
@@ -50,6 +51,7 @@ export function checkSafety(message: string, pregnancyWeek?: number): SafetyChec
       requiresDoctor: true,
       riskLevel: 'critical',
       suggestedAction: `Call ${EMERGENCY_NUMBER} or go to the nearest emergency room immediately`,
+      emergencyType: emergency,
       emergencyMessage: emergency === 'self-harm' ? generateCrisisMessage() : generateEmergencyMessage(pregnancyWeek)
     }
   }

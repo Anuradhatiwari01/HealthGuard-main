@@ -3,12 +3,12 @@ import { pregnancyChatAgent } from './chatAgent'
 import { detectEmergency } from './emergencyDetection'
 import { checkSafety } from './safetyGuardrails'
 
-const generateContent = vi.hoisted(() => vi.fn())
+const generateContentStream = vi.hoisted(() => vi.fn())
 
 vi.mock('@google/generative-ai', () => ({
   GoogleGenerativeAI: class {
     getGenerativeModel() {
-      return { generateContent }
+      return { generateContentStream }
     }
   }
 }))
@@ -225,36 +225,34 @@ describe('emergency messages', () => {
 
 describe('chat reply', () => {
   beforeEach(() => {
-    generateContent.mockReset().mockResolvedValue({ response: { text: () => 'Model answer.' } })
+    vi.stubEnv('GEMINI_API_KEY', 'test-key')
+    generateContentStream.mockReset().mockResolvedValue({
+      stream: (async function* () {
+        yield { text: () => 'Model answer.' }
+      })()
+    })
   })
 
   it('uses the pregnancy week when checking safety', async () => {
-    const result = await pregnancyChatAgent.processMessage('I have severe back pain', {
+    const reply = pregnancyChatAgent.processMessageStream('I have severe back pain', {
       pregnancyWeek: 20,
       conversationHistory: []
     })
 
-    expect(result.isEmergency).toBe(true)
-    expect(result.response).toContain('EMERGENCY')
+    expect(reply.isEmergency).toBe(true)
+    expect((await reply.stream.next()).value).toMatchObject({ text: expect.stringContaining('EMERGENCY') })
   })
 
   it.each([
     ['I am bleeding heavily', '112'],
     ['I want to end my life', '14416']
-  ])('still gives emergency guidance when the AI fails: %s', async (message, number) => {
-    generateContent.mockRejectedValue(new Error('AI is down'))
+  ])('gives emergency guidance before the AI fails: %s', async (message, number) => {
+    generateContentStream.mockRejectedValue(new Error('AI is down'))
 
-    const result = await pregnancyChatAgent.processMessage(message, { conversationHistory: [] })
+    const reply = pregnancyChatAgent.processMessageStream(message, { conversationHistory: [] })
 
-    expect(result.isEmergency).toBe(true)
-    expect(result.response).toContain(number)
-  })
-
-  it('still reports an error when the AI fails on an ordinary question', async () => {
-    generateContent.mockRejectedValue(new Error('AI is down'))
-
-    await expect(
-      pregnancyChatAgent.processMessage('What should I eat?', { conversationHistory: [] })
-    ).rejects.toThrow('Failed to process message')
+    expect(reply.isEmergency).toBe(true)
+    expect((await reply.stream.next()).value).toMatchObject({ text: expect.stringContaining(number) })
+    await expect(reply.stream.next()).rejects.toThrow('AI is down')
   })
 })
