@@ -70,17 +70,21 @@ export async function consumeRateLimit(options: ConsumeRateLimitOptions): Promis
       p_limit: limit,
       p_window_seconds: windowSeconds,
     })
-  } catch {
+  } catch (error) {
+    const reason = error instanceof Error ? `${error.name}: ${error.message}` : 'unknown error'
     throw new RateLimitUnavailableError(
       'Rate limiting service is unavailable.',
-      'Failed to reach Supabase RPC consume_rate_limit. Ensure database/migration_add_rate_limits.sql is applied.'
+      `Failed to reach Supabase RPC consume_rate_limit (${reason}). Ensure database/migration_add_rate_limits.sql is applied.`
     )
   }
 
   if (rpcResponse.error || !rpcResponse.data) {
+    const detail = rpcResponse.error
+      ? `code=${rpcResponse.error.code ?? 'none'} message=${rpcResponse.error.message ?? 'none'}`
+      : 'empty data returned'
     throw new RateLimitUnavailableError(
       'Rate limiting service is unavailable.',
-      'Supabase RPC consume_rate_limit returned an error. Ensure database/migration_add_rate_limits.sql is applied.'
+      `Supabase RPC consume_rate_limit failed (${detail}).`
     )
   }
 
