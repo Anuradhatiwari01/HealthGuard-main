@@ -34,6 +34,25 @@ describe('emergencies reported in #11', () => {
   })
 })
 
+describe('water breaking', () => {
+  it.each([
+    'did my water just break?',
+    'did my waters break',
+    'my water’s breaking',
+    "I think my water's broken"
+  ])('detects: %s', message => {
+    expectEmergency(message, true)
+  })
+
+  it.each([
+    'my water bottle is leaking',
+    'can I drink water on my break?',
+    'I take a water break every hour'
+  ])('does not alert: %s', message => {
+    expectEmergency(message, false)
+  })
+})
+
 describe('false alarms reported in #11', () => {
   it.each([
     'no contractions yet, is that normal?',

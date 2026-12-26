@@ -1,5 +1,9 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
-import { checkSafety, validateAIResponse, enhanceResponseWithSafety } from './safetyGuardrails'
+import {
+  checkSafety,
+  validateAIResponse,
+  enhanceResponseWithSafety
+} from './safetyGuardrails'
 import type { ChatContext, ChatMessage } from './types/chat'
 
 export type { ChatContext, ChatMessage }
@@ -295,3 +299,8 @@ Always include appropriate medical disclaimers.`
 
 // Export singleton instance
 export const pregnancyChatAgent = new PregnancyChatAgent()
+
+// Yes/no form of the shared check in lib/emergencyDetection.ts
+export function detectEmergency(message: string): boolean {
+  return checkSafety(message).isEmergency
+}

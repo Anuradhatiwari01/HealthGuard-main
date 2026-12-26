@@ -68,7 +68,8 @@ const MEDICAL_PATTERNS = [
   near(`${SEVERE}|${NOT_STOPPING}`, 'nausea|vomiting|throwing up'),
   // Labour
   /\bcontractions?\b/,
-  /\bwaters? (?:\w+ ){0,3}(?:broke|broken|breaking|leaking|gush(?:ed|ing))\b/,
+  /\bwaters?(?:'s)? (?!bottles?\b)(?:\w+ ){0,3}(?:broke|broken|breaking|leaking|gush(?:ed|ing))\b/,
+  /(?<!\ba )\bwaters? (?:(?:just|already|actually|really) )?break\b/,
   near('leak(?:ed|ing)?|gush(?:ed|ing)?', 'fluid'),
   // Baby's movements
   /\b(?:no|less|fewer|reduced|decreased) (?:\w+ )?(?:movements?|kicks?|kicking)\b/,
