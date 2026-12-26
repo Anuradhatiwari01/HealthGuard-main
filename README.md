@@ -171,7 +171,7 @@ Note that `useRealtimeVitalSigns` also subscribes to `vital_signs`, though it fi
 
 ## Prerequisites
 
-- **Node.js**: No `engines` field is defined in `package.json`; `@types/node` is `^22`, so Node.js 20 LTS or 22 LTS is recommended. <!-- TODO: confirm exact required Node version -->
+- **Node.js**: Node.js `20.19.0` or newer in the 20.x line, or `22.12.0` or newer in the 22.x line, is required by Vite (used by the Vitest test runner). Node.js 22 LTS is recommended.
 - **npm**: Included with Node.js. Note that `.npmrc` sets `legacy-peer-deps=true` to handle peer dependency resolution (e.g., React 19 compatibility).
 - **Accounts & API keys**:
   - [Clerk](https://clerk.com/) application for authentication
@@ -242,7 +242,7 @@ Note that `useRealtimeVitalSigns` also subscribes to `vital_signs`, though it fi
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL, read in `lib/supabase.ts` and `scripts/seed-demo-data.ts`. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Supabase anonymous/public key, read in `lib/supabase.ts` and `scripts/seed-demo-data.ts`. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes (for API rate limiting) | Server-only Supabase service-role key read in `lib/server/supabaseAdmin.ts` for atomic RPC rate limiting. Never expose via `NEXT_PUBLIC_*`. |
-| `GEMINI_API_KEY` | Yes (for AI features) | Google Gemini API key read server-side by `app/api/chat`, `app/api/test-ai`, and `lib/` AI agents. |
+| `GEMINI_API_KEY` | Yes (for AI features) | Google Gemini API key read server-side by `app/api/chat`, `app/api/health-risk-assessment`, `app/api/smart-reminders`, `app/api/test-ai`, and `lib/` AI agents. |
 | `OPENAI_API_KEY` | Optional | OpenAI API key read by `app/api/test-simple/route.ts` (`gpt-4o` via `@langchain/openai`). |
 | `DEMO_SEED_KEY` | Optional | Bearer token required by `POST /api/seed-demo-data` when `NODE_ENV !== 'development'`. |
 
@@ -320,10 +320,11 @@ See [`AI_CHATBOT_SETUP.md`](AI_CHATBOT_SETUP.md) for the original design notes (
 | --- | --- | --- |
 | `npm run dev` | `next dev` | Start the local Next.js development server. |
 | `npm run build` | `next build` | Build the production bundle (`next.config.mjs` ignores ESLint and TS errors during builds). |
+| `npm test` | `vitest run` | Run the safety guardrail unit tests. |
 | `npm run start` | `next start` | Serve the production build. |
 | `npm run lint` | `eslint .` | Defined in `package.json`, though `eslint` and an ESLint config are not currently installed in this repo. |
 
-There is currently **no automated test runner** (e.g., Vitest/Jest/Playwright) configured. Use `npm run build` to verify changes before opening a pull request.
+Run `npm test` and `npm run build` before opening a pull request.
 
 ### Utility Scripts (`scripts/`)
 
@@ -391,7 +392,7 @@ This project participates in **[Winter of Code Social (WOCS)](https://woc.codeso
 1. **Find an issue** — Browse open issues labeled `wocs`, `good first issue`, `beginner`, `intermediate`, or `advanced`.
 2. **Get assigned** — Comment on the issue with a brief plan and wait for a maintainer to assign you (1–2 issues at a time; no reserving).
 3. **Fork and branch** — Fork the repo, clone locally, and create a branch from `main` (e.g., `fix/123-chat-toast`). Never commit directly to `main`.
-4. **Build and test** — Make focused changes, verify locally with `npm run build` (no test runner is set up yet), and take screenshots for UI updates.
+4. **Build and test** — Make focused changes, verify locally with `npm test` and `npm run build`, and take screenshots for UI updates.
 5. **Open a PR** — Link the issue with `Closes #123`, complete the PR checklist, disclose any significant AI assistance, and wait for human review.
 
 Read the full guide in [`CONTRIBUTING.md`](CONTRIBUTING.md) before starting.

@@ -20,11 +20,12 @@ async function promptFor(vitals: Partial<HealthDataInput['vitals']>) {
     medicalHistory: { conditions: [], allergies: [], previousPregnancies: 0, complications: [] },
     recentSymptoms: [],
   })
-  return generateContent.mock.calls[0][0] as string
+  return generateContent.mock.calls[0][0].contents[0].parts[0].text as string
 }
 
 describe('health risk prompt', () => {
   beforeEach(() => {
+    vi.stubEnv('GEMINI_API_KEY', 'test-key')
     generateContent.mockReset()
     generateContent.mockResolvedValue({
       response: {
